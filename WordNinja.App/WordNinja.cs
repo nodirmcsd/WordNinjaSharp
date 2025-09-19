@@ -90,8 +90,10 @@ public class WordNinja
     /// <returns></returns>
     public Tuple<double, int> BestMatch(int i, IReadOnlyList<double> cost, string s)
     {
+        var start = Math.Max(0, i - _maxWord);
+        var count = i - start;
         var candidates = Enumerable
-            .Range(Math.Max(0, i - _maxWord), i)
+            .Range(start, count)
             .Reverse()
             .Select((c, index) => new { Index = index, Cost = cost[c] });
         return candidates.Select(c =>
